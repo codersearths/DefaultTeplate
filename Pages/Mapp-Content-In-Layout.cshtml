@@ -1,0 +1,199 @@
+﻿@page
+@model WebApplication1.Pages.Mapp_Content_In_LayoutModel
+@{
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Layout Editor with Media Library";
+}
+@inject IConfiguration Configuration
+
+    <div class="content-body default-height layput_parent-class">
+        <div class="container-fluid">
+       
+            <div class="row  gy-3 layout-container">
+            <div class="row gy-3 mb-3">
+                <div class="col-lg-4 col-md-6 col-sm-6" style="display: flex;">
+                    <button type="button" class="btn btn-primary me-2" title="Go Back" onclick="history.back()">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                    <input class="form-control" id="layout-name" placeholder="Enter layout name">
+                </div>
+
+                <div class="col-lg-3 col-md-3 d-none">
+                    <div id="dynamic-section-indicators" class="layout-section-indicators mt-2">
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-sm-3">
+                    <div class="layout-preview-widgets">
+                        <div class="mini-preview-container" id="mini-preview-container">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-sm-3 col-md-6">
+
+                    <div style="display:flex; align-items:center; gap:10px; width:100%;float:left">
+                        <button class="btn-preview btn-sm" onclick="showPreviewModal()">Preview Layout</button>
+                        <button class="btn-preview btn-sm" onclick="saveLayout()">Save Layout</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+                <div class="row gy-3 mb-2" style="display: flex;justify-content: space-between;">
+                    <div class="col-md-8" style="display: flex; align-items: center; gap: 8px;">
+                        <label for="txt_total_layout_duration" class="form-lable">Default Layout Duration :</label>
+                        <input type="text"
+                               id="txt_total_layout_duration"
+                               placeholder="0-99"
+                           class="form-control numeric-only"
+                               style="width: 100px;"
+                               maxlength="4"
+                               value="10">
+                    </div>
+
+                    <div class="col-md-4">
+                        <input class="form-control" type="text" id="media-search-input" placeholder="Search media by title....." oninput="searchMedia()" style="flex:1;">
+                    </div>
+
+                </div>
+
+                <div class=" col-lg-8 layout-editor">
+
+                    <div class="section-tabs">
+                        <button class="tab-button" data-section="1">Section 1</button>
+                        <button class="tab-button" data-section="2">Section 2</button>
+                        <button class="tab-button active" data-section="3">Section 3</button>
+                    </div>
+
+                    <div class="section-details">
+                        <div><span class="label">TOTAL MEDIA</span><span id="total-media">0</span></div>
+                        <div><span class="label">DURATION</span><span id="duration">0 sec</span></div>
+                        <div><span class="label">TOTAL SIZE</span><span id="total-size">0 Bytes</span></div>
+                        <div><span class="label">FREQUENCY</span><span id="frequency">0 times / Hour</span></div>
+
+                    </div>
+
+                    <div class="section-content-wrapper" ondragover="allowDrop(event)" ondrop="drop(event)">
+                        <div class="drag-drop-placeholder" id="placeholder">
+                            [Drag & Drop Media Here]
+                        </div>
+                        <div class="section-content" id="section-content-1" data-section="1"></div>
+                        <div class="section-content" id="section-content-2" data-section="2"></div>
+                        <div class="section-content active" id="section-content-3" data-section="3"></div>
+                    </div>
+                </div>
+
+                <div class=" col-lg-4 media-library">
+
+                    <!-- 🔹 Tabs -->
+                    <ul class="nav nav-tabs" id="mediaTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#tabAll"
+                                    type="button" role="tab" aria-controls="tabAll" aria-selected="true"
+                                    data-media-type="ALL" onclick="filterMedia('ALL')">
+                                ALL
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="video-tab" data-bs-toggle="tab" data-bs-target="#tabVideo"
+                                    type="button" role="tab" aria-controls="tabVideo" aria-selected="false"
+                                    data-media-type="VIDEO" onclick="filterMedia('VIDEO')">
+                                VIDEO
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="image-tab" data-bs-toggle="tab" data-bs-target="#tabImage"
+                                    type="button" role="tab" aria-controls="tabImage" aria-selected="false"
+                                    data-media-type="IMAGE" onclick="filterMedia('IMAGE')">
+                                IMAGE
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="EditMedia-tab" data-bs-toggle="tab" data-bs-target="#tabEditMedia"
+                                    type="button" role="tab" aria-controls="tabEditMedia" aria-selected="false"
+                                    data-media-type="Edit Media" onclick="filterMedia('Edit Media')">
+                                Edit Media
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- 🔹 Tab Content -->
+                    <div class="tab-content playlistmediaTabsContent  border border-top-0 p-2" id="mediaTabsContent">
+                        <!-- ALL TAB -->
+                        <div class="tab-pane fade show active" id="tabAll" role="tabpanel" aria-labelledby="all-tab">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <button id="btnBackFolder" class="btn btn-secondary btn-sm d-none"
+                                        onclick="goBackToFolders()">
+                                    <i class="bi bi-arrow-left"></i> Back
+                                </button>
+
+                            </div>
+                            <div id="mediaAll" class="d-flex flex-wrap gap-2 media-list"></div>
+                        </div>
+
+                        <!-- VIDEO TAB -->
+                        <div class="tab-pane fade" id="tabVideo" role="tabpanel" aria-labelledby="video-tab">
+                            <div id="mediaVideo" class="d-flex flex-wrap gap-2" style="max-height:330px;overflow:auto"></div>
+                        </div>
+
+                        <!-- IMAGE TAB -->
+                        <div class="tab-pane fade" id="tabImage" role="tabpanel" aria-labelledby="image-tab">
+                            <div id="mediaImage" class="d-flex flex-wrap gap-2" style="max-height:330px;overflow:auto"></div>
+                        </div>
+
+                        <!-- Edit Media -->
+                        <div class="tab-pane fade" id="tabEditMedia" role="tabpanel" aria-labelledby="EditMedia-tab">
+                            <div id="mediaEdit" class="d-flex flex-wrap gap-2" style="max-height:330px;overflow:auto"></div>
+                        </div>
+
+                    </div>
+
+                    @*  <div class="media-list" id="media-list">
+                <div style="padding: 10px; color: #007bff;">Loading media... (Please check console for API mock data)</div>
+            </div> *@
+                </div>
+
+            </div>
+
+            <div id="previewModal" class="modal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="PreviewModal" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="modal-title fw-bold fs-5 mb-0" id="newScreenModalLabel">Preview</h5>
+                                <button type="button" class="btn-close fs-5" onclick="closePreviewModal()" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="preview-layout" id="preview-layout-container">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="newScreenModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="newScreenModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="modal-title fw-bold fs-5 mb-0" id="newScreenModalLabel">Update Time</h5>
+                                <button type="button" class="btn-close fs-5" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="form-group mb-2">
+                                <label class="mb-2">Duration(In Second)<span style="color:red">*</span></label>
+                                <input type="text" id="txt_duration" class="form-control numeric-only" autocomplete="off" placeholder="Enter Duration">
+                            </div>
+                            <div class="justify-content-center text-center">
+                                <input type="hidden" id="hdn_media_id" value="0" />
+                                <button type="button" class="btn btn-primary px-4" data-bs-dismiss="modal">Go back</button>
+                                <button type="button" class="btn btn-danger px-4" onclick="Updateduration()">Update</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="~/datajs/js_layouteditor.js?var=@Configuration.GetSection("version")["version"]"></script>
+
+

@@ -1,0 +1,334 @@
+﻿@page
+@model WebApplication1.Pages.AccountModel
+@{
+	ViewData["Title"] = "Account";
+	Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+@inject IConfiguration Configuration
+
+<div class="content-body default-height">
+	<div class="container-fluid">
+		<div class="account-page-parent-class">
+			<div class="row">
+				<div class="col-xl-3 ">
+					<div class="account-settng-left-inner-parent nav tab-content account-tab-menu nav-pills">
+						<a href="#v-pills-home" data-bs-toggle="pill" class="nav-link active show">Profile</a>
+						<a href="#v-pills-profile" data-bs-toggle="pill" class="nav-link">Logs</a>
+						<a href="#v-pills-messages" data-bs-toggle="pill" class="nav-link"> Device Profile</a>
+					</div>
+				</div>
+				<div class="col-xl-9 ">
+					<div class="tab-content account-tab-menu account-tab-content-parent ">
+						<div id="v-pills-home" class="tab-pane fade active show">
+							<div>
+								<h5 class="fw-bold text-uppercase">Change Name</h5>
+								<div class="tab-inner-content">
+									<div class="col-md-6">
+										<p>Update your display name to personalize your account and make it easier for others to identify you.</p>
+									</div>
+									<div class="d-flex col-md-6 mb-4">
+										<div class="avatar-circle me-2" id="txt_name_Initials">NKC</div>
+										<input type="text" class="ml-3 form-control alpha-only" placeholder="Enter Name" id="txt_account_holder_name" style="flex:1; padding:6px;">
+									</div>
+
+								</div>
+								<div class="tab-inner-content">
+									<div class="col-md-6">
+										<h5 class="fw-bold text-uppercase">Change Email</h5>
+
+										<p>Update your display name to personalize your account and make it easier for others to identify you.</p>
+									</div>
+									<div class="col-md-6 mb-4">
+										<span class="fw-bold mb-2" id="txt_email"></span>
+										<button type="button" class=" btn w-100 btn-lg btn btn-primary" data-bs-toggle="modal" data-bs-target="#changeEmail">Change Email</button>
+									</div>
+
+								</div>
+								<div class="tab-inner-content">
+									<div class="col-md-6">
+										<h5 class="fw-bold text-uppercase">Change Password</h5>
+										<p>Strengthen your account's security by setting a strong password. Remember to choose a password that is unique and hard to guess.</p>
+									</div>
+									<div class="col-md-6">
+										<button type="button" class="btn btn-primary w-100 btn-lg" data-bs-toggle="modal" data-bs-target="#changePassword">Change Password</button>
+									</div>
+								</div>
+								<div class="tab-inner-content">
+									<div class="col-md-6">
+										<h5 class="fw-bold text-uppercase">Organziation Name</h5>
+
+										<p>Ensure your email address is accurate to receive account notifications, updates, and important security alerts.</p>
+									</div>
+									<div class="col-md-6 mb-4">
+										<input type="text" class="ml-3 form-control alpha-only" id="txt_org_name" placeholder="Enter Organziation Name" style="flex:1; padding:6px;">
+
+									</div>
+
+								</div>
+								<div class="tab-inner-content">
+									<div class="col-md-6">
+										<h5 class="fw-bold text-uppercase">Change Phone Number</h5>
+
+										<p>Add or update your phone number to enable account recovery and secure access through mobile verification.</p>
+									</div>
+									<div class=" col-md-6 d-flex">
+										<div style="position: relative; display: inline-block;">
+											<button type="button" class="btn btn-rounded btn-outline-light mr-2 dropdown-toggle" id="btn_phone_no">+91</button>
+											<select class="form-select me-2 d-none" id="ddl_isdcode" style="position: absolute;z-index: 9999;width: auto;min-width: 100px;">
+											</select>
+										</div>
+										<input type="text" class="form-control numeric-only" id="txt_phone_no" placeholder="Enter Phone Number">
+									</div>
+								</div>
+								<div class="tab-inner-content">
+									<div class="col-md-6">
+										<h5 class="fw-bold text-uppercase">
+											SECURITY - TWO FACTOR AUTHENTICATION
+											<div class="ms-3 badge bg-danger rounded-pill" id="btn_enable_and_disable">Disabled</div>
+										</h5>
+										<p>Update your display name to personalize your account and make it easier for others to identify you.</p>
+									</div>
+									<div class="form-check col-md-6 form-switch">
+										<input class="form-check-input profile-check" type="checkbox" id="flexSwitchCheckDefault">
+									</div>
+
+								</div>
+								<div class="d-flex justify-content-end mt-4"><button class="btn btn-lg btn-primary " onclick="UpdateAccountDetails()" type="button">Update Profile</button></div>
+
+							</div>
+						</div>
+						<div id="v-pills-profile" class="tab-pane fade">
+							<div>
+								<h5>Activity Logs</h5>
+								<div class="row gy-2 mb-3">
+
+									<div class="col-lg-2 col-md-3">
+										<input type="date" placeholder="dd-mm-yyyy" class="form-control" id="txt_fromdate" style="padding:6px;">
+
+									</div>
+									<div class="col-lg-2 col-md-3">
+										<input type="date" placeholder="dd-mm-yyyy" class="form-control" id="txt_todate" style="padding:6px;">
+									</div>
+									<div class="col-lg-3 col-md-3">
+										<select class="form-control" id="ddltype">
+										</select>
+									</div>
+									<div class="col-lg-2 col-md-2 col">
+										<button type="button" onclick="ExcelExport()" class="btn btn-primary">Export Logs</button>
+									</div>
+									<div class="col-lg-2 col-md-2 col">
+										<button type="button" onclick="GetLogsDetails()" class="btn btn-primary">Search</button>
+									</div>
+								</div>
+								<div class="table-responsive">
+									<table id="tbl_logs_report" class=" table table-bordered display min-w850">
+									</table>
+								</div>
+							</div>
+						</div>
+						<div id="v-pills-messages" class="tab-pane fade">
+							<div>
+								<div class="d-flex mb-3">
+									<button class="btn-blue mr-2">Software Details</button>
+									<button type="button" class="d-none" style="padding:5px 20px; border:1px solid #ccc; border-radius:25px; background:#fff;">Hardware Details</button>
+								</div>
+								<p>Total Variations: <span id="sm_total_variations"></span> </p>
+							</div>
+							<div class="row g-4" id="deviceCards">
+								<!-- Device Card 1 -->
+								<div class="col-lg-6 col-md-6 col-sm-12">
+									<div class="device-card-software">
+										<div class="device-header">
+											<div class="device-title">
+												<i class="bi bi-display device-icon"></i>
+												<div>
+													<h5 class="mb-0">Market Play 1.0</h5>
+													<small>Full App Name</small>
+												</div>
+											</div>
+											<span class="badge-status">Production</span>
+										</div>
+
+										<div class="card-body">
+											<p><i class="bi bi-cpu"></i> <strong>App Name:</strong> Market Play</p>
+											<p><i class="bi bi-gear"></i> <strong>Version:</strong> 1.0</p>
+											<p><i class="bi bi-code-slash"></i> <strong>Version Code:</strong> 1</p>
+											<p><i class="bi bi-tv"></i> <strong>Screen Count:</strong> 1</p>
+											<p><i class="bi bi-globe2"></i> <strong>App Mode:</strong> Play Store</p>
+											<p><i class="bi bi-activity"></i> <strong>App Type:</strong> Production</p>
+
+											<div class="text-center mt-4">
+												<button class="btn btn-primary btn-sm me-2"><i class="bi bi-eye"></i> View</button>
+												<button class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-repeat"></i> Refresh</button>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<!-- Device Card 2 -->
+								<div class="col-lg-6 col-md-6 col-sm-12">
+									<div class="device-card-software">
+										<div class="device-header" style="">
+											<div class="device-title">
+												<i class="bi bi-phone device-icon"></i>
+												<div>
+													<h5 class="mb-0">Smart Retail 2.5</h5>
+													<small>Full App Name</small>
+												</div>
+											</div>
+											<span class="badge-status">Beta</span>
+										</div>
+
+										<div class="card-body">
+											<p><i class="bi bi-cpu"></i> <strong>App Name:</strong> Smart Retail</p>
+											<p><i class="bi bi-gear"></i> <strong>Version:</strong> 2.5</p>
+											<p><i class="bi bi-code-slash"></i> <strong>Version Code:</strong> 15</p>
+											<p><i class="bi bi-tv"></i> <strong>Screen Count:</strong> 2</p>
+											<p><i class="bi bi-globe2"></i> <strong>App Mode:</strong> Play Store</p>
+											<p><i class="bi bi-activity"></i> <strong>App Type:</strong> Beta</p>
+
+											<div class="text-center mt-4">
+												<button class="btn btn-success btn-sm me-2"><i class="bi bi-eye"></i> View</button>
+												<button class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-repeat"></i> Refresh</button>
+											</div>
+										</div>
+									</div>
+								</div>
+								<p>Total Variations: 0</p>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+<div class="modal fade" id="changeEmail" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="changeEmailLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+		<div class="modal-content shadow-sm">
+
+			<!-- Modal Header -->
+			<div class="modal-header px-3 pt-2 pb-0 border-0">
+				<h5 class="modal-title fw-bold pb-0 mb-0" id="changeEmailLabel" style="overflow-wrap: anywhere;">Change Email</h5>
+				<button type="button" class="btn-close text-danger" onclick="Fun_CloseUpdateEmail()" data-bs-dismiss="modal" aria-label="Close" id="closechangeEmail"></button>
+			</div>
+
+			<!-- Modal Body -->
+			<div class="modal-body">
+				<form>
+					<div class="form-group mb-3" id="div_email">
+						<label for="email">New Email <span class="text-danger">*</span></label>
+						<div class="input-group">
+							<input type="text" name="email" id="txt_update_email" class="form-control rounded-md txt_email" required placeholder="Enter new email">
+							<button type="button" id="bt_sentotp_forEmail" class="btn btn-info" onclick="GetOtp()">Send OTP</button>
+							<button type="button" id="btn_update_email" class="btn btn-info" onclick="UpdateEmail()" style="display:none;">Update</button>
+						</div>
+					</div>
+					<div class="container mt-4" id="div_verify_otp" style="display:none;">
+						<h5>Enter OTP</h5>
+						<div class="d-flex justify-content-center otp-inputs">
+							<input type="text" class="form-control numeric-only otp-box text-center me-2" maxlength="1">
+							<input type="text" class="form-control numeric-only otp-box text-center me-2" maxlength="1">
+							<input type="text" class="form-control numeric-only otp-box text-center me-2" maxlength="1">
+							<input type="text" class="form-control numeric-only otp-box text-center me-2" maxlength="1">
+							<input type="text" class="form-control numeric-only otp-box text-center me-2" maxlength="1">
+							<input type="text" class="form-control numeric-only otp-box text-center me-2" maxlength="1">
+						</div>
+						<div class=" form-row d-flex justify-content-end  mt-1 mb-2">
+							<a href="javascript:void(0)" onclick="GetOtp()" class="btn-link text-primary">Resend OTP </a>
+						</div>
+						<div class="text-center">
+							<button class="btn btn-primary mt-3 " type="button" onclick="VerifyOtp()" id="verifyOtp">Verify OTP</button>
+						</div>
+					</div>
+				</form>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+<div class="modal fade show" id="changePassword" data-bs-backdrop="static" data-bs-keyboard="false" aria-modal="true" role="dialog">
+	<div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+		<div class="modal-content shadow-sm">
+
+			<!-- Modal Header -->
+			<div class="modal-header px-3 pt-2 pb-0 border-0">
+				<h5 class="modal-title fw-bold pb-0 mb-0" style="overflow-wrap: anywhere;">Change Password</h5>
+				<button type="button" class="btn-close text-danger" data-bs-dismiss="modal" aria-label="Close" id="closechangePassword"></button>
+			</div>
+
+
+
+
+			<!-- Modal Body -->
+			<div class="modal-body">
+				<form>
+
+					<!-- Old Password -->
+					<div class="form-group mb-3">
+						<label for="oldPassword">Old Password <span class="text-danger">*</span></label>
+						<div class="input-group">
+							<input type="password" id="txt_oldPassword" name="oldPassword" class="form-control rounded-md password-field" required placeholder="Old password">
+							<span class="input-group-text rounded-md border-0 text-muted cursor-pointer toggle-password">
+								<i class="bi bi-eye-slash"></i>
+							</span>
+						</div>
+					</div>
+
+					<!-- New Password -->
+					<div class="form-group mb-3">
+						<label for="newPassword">New Password <span class="text-danger">*</span></label>
+						<div class="input-group">
+							<input type="password" id="txt_newPassword" name="newPassword" class="form-control rounded-md password-field" required placeholder="New password">
+							<span class="input-group-text rounded-md border-0 text-muted cursor-pointer toggle-password">
+								<i class="bi bi-eye-slash"></i>
+							</span>
+						</div>
+					</div>
+
+					<!-- Confirm Password -->
+					<div class="form-group mb-3">
+						<label for="confirmPassword">Confirm New Password <span class="text-danger">*</span></label>
+						<div class="input-group">
+							<input type="password" id="txt_confirmPassword" name="confirmPassword" class="form-control rounded-md password-field" required placeholder="Confirm password">
+							<span class="input-group-text rounded-md border-0 text-muted cursor-pointer toggle-password">
+								<i class="bi bi-eye-slash"></i>
+							</span>
+						</div>
+					</div>
+
+					<!-- Submit -->
+					<div class="form-group">
+						<button type="button" onclick="ChangePassword()" class="btn btn-primary w-100">Change Password</button>
+					</div>
+
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal fade" id="Account_Screen_Report" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="Account_Screen_Report" aria-hidden="true">
+	<div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+		<div class="modal-content shadow-sm">
+
+			<!-- Modal Header -->
+			<div class="modal-header px-3 pt-2 pb-0 border-0">
+				<h5 class="modal-title fw-bold pb-0 mb-0" id="Account_Screen_Report" style="overflow-wrap: anywhere;">Screen Reports</h5>
+				<button type="button" class="btn-close text-danger" data-bs-dismiss="modal" aria-label="Close" id="closelayoutReport"></button>
+			</div>
+
+			<!-- Modal Body -->
+			<div class="modal-body">
+				<div class="table-responsive">
+					<table id="tbl_screen_report" class=" table table-bordered display min-w850">
+					</table>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+<script src="/datajs/accountmaster/jsaccountmaster.js?var=@Configuration.GetSection("version")["version"]"></script>

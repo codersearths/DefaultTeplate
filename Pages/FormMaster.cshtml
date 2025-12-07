@@ -1,0 +1,183 @@
+﻿@page
+@model WebApplication1.Pages.FormMasterModel
+@{
+	ViewData["Title"] = "Form Master";
+	Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+@inject IConfiguration Configuration
+
+<div class="content-body default-height"> 
+	<div class="container-fluid container-wrap">
+		<div class="row g-4">
+			<div class="col-lg-12 col-md-12">
+				<div class="top-tabs main-form-master-parent">
+					<!-- Tabs -->
+					<ul class="nav nav-tabs" id="playlistTabs" role="tablist">
+						<li class="nav-item">
+							<button class="nav-link active" id="media-tab" data-bs-toggle="tab" data-bs-target="#media" type="button" role="tab">
+								Form Master
+							</button>
+						</li>
+						<li class="nav-item">
+							<button class="nav-link" id="schedule-tab" data-bs-toggle="tab" data-bs-target="#schedule" type="button" role="tab">
+								Form Report
+							</button>
+						</li>
+					</ul>
+
+					<div class="tab-content mt-3" id="playlistTabContent">
+
+						<div class="tab-pane fade show active" id="media" role="tabpanel" aria-labelledby="media-tab">
+							<h5 class="card-title mb-4">Add Form</h5>
+							<form>
+								<div class="row mb-3">
+
+									<div class="col-xxl-3 col-lg-4 col-sm-6">
+										<div class="mb-3">
+											<label class="form-label" for="a7">Menu Name</label>
+											<div class="input-group">
+												<select class="form-control" id="ddl_menu">
+													<option value="0">--Select Menu--</option>
+												</select>
+											</div>
+										</div>
+									</div>
+									<div class="col-xxl-3 col-lg-4 col-sm-6">
+										<div class="mb-3">
+											<label class="form-label" for="a7">Sub Menu Name</label>
+											<div class="input-group">
+												<select class="form-control" id="ddl_submenu">
+													<option value="0">--Select Sub Menu--</option>
+												</select>
+											</div>
+										</div>
+									</div>
+									<div class="col-xxl-3 col-lg-4 col-sm-6">
+										<div class="mb-3">
+											<label class="form-label" for="a1">Form Name <span class="text-danger">*</span></label>
+											<div class="input-group">
+												<input type="text" class="form-control" id="txt_form_name" placeholder="Enter Form Name">
+											</div>
+										</div>
+									</div>
+									<div class="col-xxl-3 col-lg-4 col-sm-6">
+										<div class="mb-3">
+											<label class="form-label" for="a1">Form URL <span class="text-danger">*</span></label>
+											<div class="input-group">
+												<input type="text" class="form-control" id="txt_form_url" placeholder="Enter Form URL">
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="row mb-3">
+
+									<div class="col-xxl-3 col-lg-4 col-sm-6">
+										<div class="mb-3">
+											<label class="form-label" for="a1">
+												Form Priority
+											</label>
+											<div class="input-group">
+												<input type="number" class="form-control" id="txt_priority" placeholder="Enter Priority">
+											</div>
+										</div>
+									</div>
+									<div class="col-xxl-3 col-lg-4 col-sm-6">
+										<div class="mb-3">
+											<label class="form-label" for="a1">
+												Form Icon(Class):<span class="text-danger">*</span>
+											</label>
+											<div class="input-group">
+												<input type="text" class="form-control" id="txt_form_icon" placeholder="Enter Form Icon">
+											</div>
+										</div>
+									</div>
+
+									<div class="col-xxl-3 col-lg-4 col-sm-6">
+										<div class="mb-3">
+											<label class="form-label" for="a7">Is Menu Visible:</label>
+											<div class="input-group">
+												<select class="form-control" id="ddl_is_visible">
+													<option value="">Select</option>
+													<option value="1">Yes</option>
+													<option value="0">No</option>
+												</select>
+											</div>
+										</div>
+									</div>
+									<div class="col-xxl-3 col-lg-4 col-sm-6">
+										<div class="mb-3">
+											<label class="form-label" for="a7">Status:</label>
+											<div class="input-group">
+												<select class="form-control" id="ddl_status">
+													<option value="-1">Select</option>
+													<option value="1">Active</option>
+													<option value="0">De-Active</option>
+												</select>
+											</div>
+										</div>
+									</div>
+
+								</div>
+
+								<div class="mb-3">
+									<label class="form-label">Form Description:</label>
+									<textarea class="form-control" id="txt_desc" rows="3"></textarea>
+								</div>
+
+								<div class="d-flex gap-3">
+									<input type="hidden" id="hd_form" value="0" />
+									<button type="button" onclick="SaveForm();" class="btn btn-success">Save</button>
+									<button type="reset" onclick="Reset();" class="btn btn-danger">Reset</button>
+								</div>
+							</form>
+						</div>
+
+						<!-- Schedule Tab -->
+						<div class="tab-pane fade" id="schedule" role="tabpanel" aria-labelledby="schedule-tab">
+							<h5 class="card-title mb-4">Form Report</h5><div class="row mb-3">
+
+								<div class="col-xxl-3 col-lg-4 col-sm-6">
+									<div class="mb-3">
+										<label class="form-label" for="a1">Search</label>
+										<div class="input-group">
+											<input type="text" class="form-control" id="txt_search_form" placeholder="Search" />
+										</div>
+									</div>
+								</div>
+								<div class="col-xxl-3 col-lg-4 col-sm-6">
+									<div class="mb-3">
+										<label class="form-label" for="a7">Status </label>
+										<div class="input-group">
+											<select class="form-control" id="ddl_status_search">
+												<option value="-1">All</option>
+												<option value="1">Active</option>
+												<option value="0">De-Active</option>
+											</select>
+										</div>
+									</div>
+								</div>
+								<div class="col-xxl-3 col-lg-4 col-sm-6">
+									<div class="mt-3">
+										<label class="form-label" for="a7"></label>
+										<div class="d-flex gap-3">
+											<button type="button" onclick="Search()" class="btn btn-warning">Search</button>
+											<button type="reset" onclick="SearchReset()" class="btn btn-outline-dark">Reset</button>
+										</div>
+									</div>
+								</div>
+
+							</div>
+							<div class="table-responsive">
+								<table id="table_menu" class="display min-w850">
+								</table>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/datajs/usermanagement/js_form_master.js?var=@Configuration.GetSection("version")["version"]"></script>

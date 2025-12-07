@@ -1,0 +1,147 @@
+﻿@page
+@model WebApplication1.Pages.DashboardModel
+@{
+	Layout = "~/Pages/Shared/_Layout.cshtml";
+	ViewData["Title"] = "Dashboard";
+}
+@inject IConfiguration Configuration
+
+
+<div class="content-body default-height">
+	<!-- row -->
+	<div class="container-fluid">
+		<div class="row gy-3">
+			<!-- Summary Cards -->
+			<div class="col-xl-2 col-md-6 col-lg-2" onclick="window.location.href='/Screen'">
+				<div class="dashobard-cards ">
+					<div class="dz-campaigns">
+						<div class="dash-inner-card">
+							<h2 id="h_total_screen">0</h2>
+							<i class="bi bi-display text-primary fs-2"></i>
+						</div>
+						<p>Total Screen</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-xl-2 col-md-6 col-lg-2" onclick="window.location.href='/Screen'">
+				<div class="dashobard-cards">
+					<div class="dz-campaigns">
+						<div class="dash-inner-card">
+						<h2 id="txt_total_live_screen">0</h2>
+					  <i class="bi bi-wifi text-success fs-2"></i>
+						</div>
+						<p>Live Screen</p>
+					</div>
+
+				</div>
+			</div>
+
+			<div class="col-xl-2 col-md-6 col-lg-2" onclick="window.location.href='/Screen'">
+				<div class="dashobard-cards">
+					
+						<div class="dz-campaigns">
+						<div class="dash-inner-card">
+							<h2 id="h_offline_screen">0</h2>
+						<i class="bi bi-wifi-off text-danger fs-2"></i>
+						</div>
+							<p>Offline Screen</p>
+						</div>
+					
+				</div>
+			</div>
+
+			<div class="col-xl-2 col-md-6 col-lg-2" onclick="window.location.href='/Playlists'">
+				<div class="dashobard-cards">
+						<div class="dz-campaigns">
+						<div class="dash-inner-card">
+							<h2 id="h_total_playlist">0</h2>
+						<i class="bi bi-music-note-list text-warning fs-2"></i>
+						</div>
+							<p>Total Playlist</p>
+						</div>
+					
+				</div>
+			</div>
+
+			<div class="col-xl-2 col-md-6 col-lg-2" onclick="window.location.href='/Library'">
+				<div class="dashobard-cards">
+					
+						<div class="dz-campaigns">
+						<div class="dash-inner-card">
+							<h2 id="h_total_media_file">0</h2>
+						<i class="bi bi-collection-play text-info fs-2"></i>
+						</div>
+							<p>Total Media Files</p>
+						</div>
+					
+				</div>
+			</div>
+		</div>
+
+		<!-- Charts Row -->
+		<div class="row mt-4 g-4">
+			<div class="col-md-4">
+				<div class="card p-4">
+					<h6 class="fw-bold mb-3">Device Status</h6>
+					<div class="chart-container">
+						<canvas id="deviceStatusChart"></canvas>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-8">
+				<div class="card p-4">
+					<h6 class="fw-bold mb-3">Layout Play Count Report</h6>
+					<div class="chart-container">
+						<canvas id="topMediaChart"></canvas>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Map Section -->
+		<div class="row mt-4">
+			<div class="col-12">
+				<div class="card p-4">
+					<h6 class="fw-bold mb-3">📍 Top 5 Screen Locations</h6>
+					<div id="map" style="height:400px; border-radius:15px;"></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Active Screens Table -->
+		<div class="row mt-4">
+			<div class="col-12">
+				<div class="card p-4">
+					<h6 class="fw-bold mb-3">Active Screens</h6>
+					<div class="table-responsive">
+						<table class="table align-middle">
+							<thead class="table-light">
+								<tr>
+									<th>#</th>
+									<th>Screen Name</th>
+									<th>Playlist</th>
+									<th>Status</th>
+									<th>Last Updated</th>
+									<th>Location</th>
+								</tr>
+							</thead>
+							<tbody id="tbl_screendashboard">
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+<script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+<script src="/datajs/dashboard/jsdashboard.js?ver=@Configuration.GetSection("version")["version"]"></script>
+

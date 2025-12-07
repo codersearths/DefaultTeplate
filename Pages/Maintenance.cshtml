@@ -1,0 +1,49 @@
+﻿@page
+@model WebApplication1.Pages.MaintenanceModel
+@{
+}
+@inject IConfiguration Configuration
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+	<!--Title-->
+	<title></title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="author" content="DexignZone">
+	<meta name="robots" content="index, follow">
+	<meta name="keywords" content="Tayang is a powerful Ads Campaign Manager Admin Dashboard Bootstrap Template designed by DexignZone. It offers comprehensive features for managing, tracking, and optimizing ad campaigns with a sleek, responsive interface, ideal for marketing professionals and agencies.">
+	<meta name="description" content="Tayang ads manager, ad campaign dashboard, Bootstrap admin template, campaign management template, responsive admin dashboard, marketing admin template, ad tracking dashboard, DexignZone ad manager, digital marketing dashboard, ad optimization template.">
+	<meta property="og:title" content="Tayang Ads Campaign Manager Admin Dashboard Bootstrap Template | DexignZone">
+	<meta property="og:description" content="Tayang ads manager, ad campaign dashboard, Bootstrap admin template, campaign management template, responsive admin dashboard, marketing admin template, ad tracking dashboard, DexignZone ad manager, digital marketing dashboard, ad optimization template.">
+
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<!-- Favicon icon -->
+	<link rel="icon" type="image/png" sizes="16x16" href="images/favicon.png">
+	<link class="main-css" href="css/style.css?var=@Configuration.GetSection("version")["version"]" rel="stylesheet">
+
+</head>
+<body class="h-100">
+	<div class="authincation fix-wrapper" style="background-image: url(images/student-bg.jpg); background-repeat:no-repeat; background-size:cover;">
+		<div class="container">
+			<div class="row h-100 align-items-center">
+				<div class="col-lg-6 col-sm-12">
+					<div class="form-input-content  error-page">
+						<h1 class="error-text text-primary">503</h1>
+						<h4> Service Unavailable</h4>
+						<p>Sorry, we are under maintenance!</p>
+						<a class="btn btn-primary" onclick="window.history.back();" href="javascript:void(0)">Back to Home</a>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-12">
+					<img class="w-100" src="images/under-m.png" alt="">
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

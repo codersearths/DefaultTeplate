@@ -1,0 +1,159 @@
+﻿@page
+@model WebApplication1.Pages.LoginModel
+@{
+	ViewData["Title"] = "Sign In";
+}
+@inject IConfiguration Configuration
+
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+
+<head>
+	<title>Market Play - @ViewData["Title"]</title>
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="author" content="Coaders Earth">
+	<meta name="robots" content="index, follow">
+	<meta name="keywords" content="Digital Signage, Display Management, Screen Scheduler, Playlist Control, Media Management, Advertisement Display, LED Screen, Smart Signage CMS, MarketPlay">
+	<meta name="description" content="MarketPlay Signage is a smart digital signage platform for managing, scheduling, and displaying media content across multiple screens easily and efficiently.">
+	<meta property="og:title" content="MarketPlay Signage – Smart Display Management System">
+	<meta property="og:description" content="Easily upload, organize, and schedule media across all your digital screens using MarketPlay Signage. Designed for seamless control and smart automation.">
+	<meta property="og:url" content="@Configuration.GetSection("BasicDetails")["ApplicationUrl"]">
+	<meta property="og:site_name" content="@Configuration.GetSection("BasicDetails")["ApplicationName"]">
+	<meta property="og:image" content="@Configuration.GetSection("BasicDetails")["ApplicationLogo"]">
+	<meta property="og:image:type" content="image/png">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- Favicon icon -->
+	<link rel="icon" type="image/png" sizes="16x16" href="images/favicon.png">
+	<link class="main-css" href="css/style.css?ver=@Configuration.GetSection("version")["version"]" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet"   />
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+</head>
+
+<body class="h-100">
+	<!--*******************
+		  Preloader start
+	  ********************-->
+	<div id="preloader">
+		<div class="sk-three-bounce">
+			<div class="sk-child sk-bounce1"></div>
+			<div class="sk-child sk-bounce2"></div>
+			<div class="sk-child sk-bounce3"></div>
+		</div>
+	</div>
+	<div class="login-account">
+		<div class="row h-100">
+			<div class="col-lg-6 align-self-start login-image-parent">
+				<div class="account-info-area">
+					<div class="login-content">
+
+						<p class="sub-title">Log in to your Market Play Signage dashboard using your credentials</p>
+						<h1 class="title">Welcome to <span>Market Play</span></h1>
+						<p class="text">Access your digital signage dashboard to manage content, screens, and schedules efficiently.</p>
+					</div>
+
+				</div>
+			</div>
+			<div class="col-lg-6 col-md-7 col-sm-12 mx-auto align-self-center">
+				<div class="login-form">
+					<div class="login-head">
+						<div class="login-desk-content">
+							<h3 class="title">Welcome Back</h3>
+							<p>
+								Sign in to continue managing your screens, playlists, and media content with ease using the <span>Market Play</span> platform.
+							</p>
+						</div>
+						<img class="phon-logo img-fluid" src="~/logo-images/logo.png" alt="logo" loading="lazy" />
+					</div>
+					<h6 class="login-title"><span>Login</span></h6>
+					<form id="reg_form" autocomplete="off">
+						<div class="mb-4">
+							<label class="form-label required">Email</label>
+
+							<input type="text" class="form-control  alpha-only" name="user_name" id="txt_user_name" autocomplete="off" value="@Model.Email">
+						</div>
+
+
+
+						<div class="mb-4 position-relative">
+							<label class="mb-1 form-label required">Password</label>
+							<input type="password" id="txt_password" class="form-control" name="user_password" placeholder="Enter Password" autocomplete="off" value="@Model.Password">
+							<span class="show-pass eye" id="togglePassword">
+
+								<i class="fa fa-eye-slash"></i>
+								<i class="fa fa-eye"></i>
+
+							</span>
+						</div>
+						<div class="form-row d-flex justify-content-between mt-4 mb-2">
+							<div class="mb-4">
+								<div class="form-check custom-checkbox mb-3">
+									<input type="checkbox" class="form-check-input" name="remember_Me" id="rememberMe" @(Model.RememberMe ? "checked" : "") required="">
+									<label class="form-check-label" for="rememberMe">Remember my preference</label>
+								</div>
+							</div>
+							<div class="mb-4">
+								<a href="/forgot-password" class="btn-link text-primary">Forgot Password?</a>
+							</div>
+						</div>
+						<div class="text-center sign-in-btn-login">
+							<input type="hidden" id="hdn_temp_val" value="0" />
+							<input type="hidden" id="hdn_temp_mbr_val" value="0" />
+							<button type="button" id="btn_login" onclick="LoginAdmin()" class="btn btn-primary btn-block">Sign In</button>
+						</div>
+						<p class="text-center">
+							Not registered?
+							<a class="btn-link text-primary" href="/registration">Sign Up</a>
+						</p>
+					</form>
+					<div class="container mt-4" id="div_verify_otp" style="display:none;">
+						<h5>Enter OTP</h5>
+						<div class="d-flex justify-content-center otp-inputs">
+							<input type="text" class="form-control numeric-only otp-box text-center me-2" maxlength="1">
+							<input type="text" class="form-control numeric-only otp-box text-center me-2" maxlength="1">
+							<input type="text" class="form-control numeric-only otp-box text-center me-2" maxlength="1">
+							<input type="text" class="form-control numeric-only otp-box text-center me-2" maxlength="1">
+							<input type="text" class="form-control numeric-only otp-box text-center me-2" maxlength="1">
+							<input type="text" class="form-control numeric-only otp-box text-center me-2" maxlength="1">
+						</div>
+						<div class=" form-row d-flex justify-content-end  mt-1 mb-2">
+							<a href="javascript:void(0)" onclick="ResendOtp()" class="btn-link text-primary">Resend OTP </a>
+						</div>
+						<div class="text-center">
+							<button class="btn btn-primary mt-3 " onclick="LoginAdmin()" id="verifyOtp">Verify OTP</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!--**********************************
+		Scripts
+	***********************************-->
+	<!-- Required vendors -->
+	<script src="js/custom.min.js?var=@Configuration.GetSection("version")["version"]"></script>
+	<script src="/datajs/usermanagement/admin_layout.js?var=@Configuration.GetSection("version")["version"]"></script>
+	<script src="/datajs/login/JsLogin.js?ver=@Configuration.GetSection("version")["version"]"></script>
+	<script src="https://www.google.com/recaptcha/enterprise.js?render=@Configuration["GoogleReCaptcha:SiteKey"]"></script>
+	<script type="text/javascript">
+			$(window).on("load", function () {
+			$("#preloader").hide();
+		});
+		 const RECAPTCHA_SITE_KEY = "@Configuration["GoogleReCaptcha:SiteKey"]";
+
+			async function getRecaptchaToken(action = "") {
+			return new Promise(resolve => {
+				grecaptcha.enterprise.ready(() => {
+					grecaptcha.enterprise.execute(RECAPTCHA_SITE_KEY, { action:action }).then(token => {
+						resolve(token);
+					});
+				});
+			});
+		}
+	</script>
+</body>
+</html>

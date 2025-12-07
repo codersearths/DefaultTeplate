@@ -1,0 +1,29 @@
+﻿@page
+@model WebApplication1.Pages.FeedBackReportModel
+@{
+	ViewData["Title"] = "Feedback Report";
+	Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+@inject IConfiguration Configuration
+
+<div class="content-body default-height">
+	<div class="container-fluid container-wrap">
+		<div class="row g-4">
+			<div class="col-lg-12 col-md-12">
+				<div class="card">
+					<div class="bg-white shadow-sm p-4 rounded-bottom card-body">
+						<h5 class="mb-3">Feedback Report</h5>
+						<div class="table-responsive">
+							<table id="tbl_feedback_report" class=" table table-bordered display min-w850">
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+<script src="/datajs/feedbackmaster/jsfeedbackreport.js?var=@Configuration.GetSection("version")["version"]"></script>
